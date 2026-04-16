@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TailTrail - Connect Local Dog Owners & Packs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and base styles */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #FFFFFF;
+      color: #000000;
+      scroll-behavior: smooth;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    h1, h2, h3 {
+      font-family: 'Bebas Neue', cursive, sans-serif;
+      font-weight: normal;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    /* Layout and containers */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      border-bottom: 1px solid #F2F2F2;
+      padding: 1rem 0 2rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3rem;
+      letter-spacing: 0.1em;
+    }
+
+    main {
+      margin-top: 4rem;
+    }
+
+    section {
+      background-color: #F2F2F2;
+      margin-bottom: 4rem;
+      padding: 3rem 2rem;
+      border-radius: 0;
+    }
+
+    section.white-bg {
+      background-color: #FFFFFF;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+    }
+    .hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.15em;
+    }
+    .hero p {
+      font-size: 1.4rem;
+      color: #000000;
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 500;
+    }
+    .btn-primary {
+      display: inline-block;
+      background-color: #E63946;
+      color: #FFFFFF;
+      padding: 1rem 2.5rem;
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-transform: uppercase;
+    }
+    .btn-primary:hover {
+      background-color: #b72e38;
+    }
+
+    /* Two column layout for features and form */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* Value Props */
+    .value-prop {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Form Styles */
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 0;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      outline: 2px solid #E63946;
+      border-color: #E63946;
+    }
+    button.submit-btn {
+      margin-top: 1.5rem;
+      background-color: #E63946;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+    button.submit-btn:hover {
+      background-color: #b72e38;
+    }
+
+    /* Form feedback message */
+    #form-message {
+      margin-top: 1rem;
+      font-weight: 700;
+      color: #E63946;
+      min-height: 1.5rem;
+      text-align: center;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      border-bottom: 4px solid #E63946;
+      padding-bottom: 0.3rem;
+      max-width: max-content;
+      margin-left: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #888888;
+      padding: 2rem 1rem;
+      border-top: 1px solid #F2F2F2;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TAILTRAIL</h1>
+  </header>
+
+  <main class="container">
+    <section class="hero white-bg">
+      <h2>CONNECT LOCAL DOG OWNERS & PACKS</h2>
+      <p>Find nearby dogs, organize group walks and playdates, and build a community of dog lovers in your neighborhood.</p>
+      <button class="btn-primary" onclick="document.getElementById('email-capture').scrollIntoView({behavior:'smooth'})">Start a Pack</button>
+    </section>
+
+    <section>
+      <h3 class="section-title">Pack Leaders</h3>
+      <div class="grid-2">
+        <div>
+          <p class="value-prop">Organize local dog walks effortlessly and build your neighborhood pack.</p>
+          <p class="value-prop">Connect with other dog owners looking to join group activities.</p>
+          <p class="value-prop">Set schedules that fit your availability and preferences.</p>
+        </div>
+        <form id="email-capture" onsubmit="return submitEmail(event, 'leader')" novalidate>
+          <label for="email-leader">Your Email</label>
+          <input type="email" id="email-leader" name="email" required placeholder="you@example.com" />
+          <button type="submit" class="submit-btn">Start a Pack</button>
+          <div id="form-message"></div>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="section-title">Dog Owners</h3>
+      <div class="grid-2">
+        <div>
+          <p class="value-prop">Discover local packs to join based on your dog's breed and personality.</p>
+          <p class="value-prop">Schedule walks and playdates with new friends.</p>
+          <p class="value-prop">Receive notifications about upcoming community events.</p>
+        </div>
+        <form onsubmit="return submitEmail(event, 'owner')" novalidate>
+          <label for="email-owner">Your Email</label>
+          <input type="email" id="email-owner" name="email" required placeholder="you@example.com" />
+          <button type="submit" class="submit-btn">Join a Pack</button>
+          <div id="form-message"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 TailTrail. All rights reserved.
+  </footer>
+
+  <script>
+    const dbId = "4369f740-2a05-4715-8e5e-7eadec43546d";
+
+    async function submitEmail(e, role) {
+      e.preventDefault();
+      const form = e.target;
+      const emailInput = form.querySelector('input[type="email"]');
+      const messageDiv = form.querySelector('#form-message');
+      messageDiv.textContent = '';
+
+      const email = emailInput.value.trim();
+      if (!email || !email.includes('@')) {
+        messageDiv.textContent = 'Please enter a valid email address.';
+        messageDiv.style.color = '#E63946';
+        return false;
+      }
+
+      try {
+        const response = await fetch(`https://app.baget.ai/api/public/databases/${dbId}/rows`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: { email, role } }),
+        });
+
+        if (response.ok) {
+          messageDiv.style.color = '#000000';
+          messageDiv.textContent = 'Thanks — we\'ll be in touch shortly.';
+          emailInput.value = '';
+        } else {
+          const errorData = await response.json();
+          messageDiv.style.color = '#E63946';
+          messageDiv.textContent = errorData.message || 'Submission failed. Please try again.';
+        }
+      } catch {
+        messageDiv.style.color = '#E63946';
+        messageDiv.textContent = 'Network error. Please try again later.';
+      }
+
+      return false;
+    }
+  </script>
+</body>
+</html>
